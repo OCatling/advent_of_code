@@ -1,6 +1,6 @@
 from typing import List
 
-from advent_of_code import get_input
+from src import get_input
 
 YEAR = '2022'
 

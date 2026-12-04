@@ -1,5 +1,5 @@
 import argparse
-from advent_of_code import y2022
+from src import y2022
 parser = argparse.ArgumentParser(
     prog='Advent Of Code Solutions',
     description='Oliver\'s Advent Of Code Solutions',

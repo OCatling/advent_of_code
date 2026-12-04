@@ -3,7 +3,7 @@ import requests
 
 CACHE_DIR = os.path.join(os.getcwd(), '.cache')
 URL = 'https://adventofcode.com/'
-SESSION_ID = os.getenv('AOC_SESSION_ID')
+SESSION_ID = "53616c7465645f5f9a37cbe62cf7d52773976488c7477adfc857f4148932e14b8acd7dbfd9113d96d67cd01fc129b5de22ed5047040db995ae90ed606a0fa0aa"
 
 
 def get_input(year: str, day: str):
@@ -21,3 +21,17 @@ def get_input(year: str, day: str):
     with open(cached_input_path, 'w') as out_file:
         out_file.write(resp.text)
         return resp.text
+
+
+def iter_input(year: str, day: str, converter=str):
+    input_data = get_input(year, day).strip()
+    input_as_list = input_data.split('\n')
+    for i in input_as_list:
+        try:
+            yield converter(i)
+        except:
+            print(f"WARNING: Could Not Convert \"{i}\" to type {converter.__name__}")
+
+
+def get_input_as_list(year: str, day: str, converter=str):
+    return list(iter_input(year, day, converter))

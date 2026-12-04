@@ -1,6 +1,6 @@
 import pytest
 
-from advent_of_code.y2022 import day_2
+from src.y2022 import day_2
 
 
 def test_day_2():
