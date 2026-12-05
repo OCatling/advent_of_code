@@ -35,3 +35,7 @@ def iter_input(year: str, day: str, converter=str):
 
 def get_input_as_list(year: str, day: str, converter=str):
     return list(iter_input(year, day, converter))
+
+
+def get_input_as_matrix(year: str, day: str):
+    return [list(x) for x in get_input_as_list(year, day, str)]
