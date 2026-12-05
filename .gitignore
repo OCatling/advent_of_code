@@ -1,4 +1,4 @@
-.cache
+src/.cache
 __pycache__
 .idea
 .venv

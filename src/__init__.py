@@ -1,7 +1,7 @@
 import os
 import requests
 
-CACHE_DIR = os.path.join(os.getcwd(), '.cache')
+CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.cache')
 URL = 'https://adventofcode.com/'
 SESSION_ID = "53616c7465645f5f9a37cbe62cf7d52773976488c7477adfc857f4148932e14b8acd7dbfd9113d96d67cd01fc129b5de22ed5047040db995ae90ed606a0fa0aa"
 
