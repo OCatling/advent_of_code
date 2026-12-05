@@ -14,17 +14,17 @@ def get_input(year: str, day: str):
     cached_input_path = os.path.join(cache_dir, f'input_day_{day}')
     if os.path.exists(cached_input_path):
         with open(cached_input_path, 'r') as in_file:
-            return in_file.read()
+            return in_file.read().rstrip()
 
     url = f'{URL}{year}/day/{day}/input'
     resp = requests.get(url, cookies={'session': SESSION_ID})
     with open(cached_input_path, 'w') as out_file:
         out_file.write(resp.text)
-        return resp.text
+        return resp.text.rstrip()
 
 
 def iter_input(year: str, day: str, converter=str):
-    input_data = get_input(year, day).strip()
+    input_data = get_input(year, day)
     input_as_list = input_data.split('\n')
     for i in input_as_list:
         try:
