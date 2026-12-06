@@ -1,5 +1,6 @@
 from src import get_input_as_list
 
+
 def part_1(input_data):
     def is_valid(barcode, length) -> bool:
         pattern = {}
@@ -24,6 +25,7 @@ def part_1(input_data):
                 results.append(i)
                 break
     return sum(results)
+
 
 def part_2(input_data: list[str]):
     barcode = ["".join(input_data)]
